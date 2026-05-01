@@ -3,6 +3,7 @@ Start project
 ```shell
 python3 -m venv .venv
 source .venv/bin/activate
+
 pip install Django psycopg[binary] dj-database-url python-dotenv
 pip freeze > requirements.txt
 django-admin startproject config .
@@ -19,4 +20,10 @@ python manage.py createsuperuser
 
 # Run server:
 python manage.py runserver
+
+# Migrate database:
+python manage.py makemigrations
+python manage.py migrate
+
+
 ```

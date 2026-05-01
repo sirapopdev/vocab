@@ -5,6 +5,9 @@
 </head>
 <body>
     <h1>My Vocabulary</h1>
+    <p>
+        <a href="{% url 'word-create' %}">Add word</a>
+    </p>
 
     {% if words %}
         <ul>

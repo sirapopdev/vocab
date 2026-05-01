@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 
 from pathlib import Path
 import os
+import sys
 import dj_database_url
 from dotenv import load_dotenv
 
@@ -76,13 +77,24 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
+if "test" in sys.argv:
+    database_env_name = "TEST_DATABASE_URL"
+else:
+    database_env_name = "DATABASE_URL"
+
+database_url = os.getenv(database_env_name)
+
+if not database_url:
+    raise RuntimeError(f"Missing {database_env_name} in .env")
+
 DATABASES = {
-    'default': dj_database_url.config(
-        default=os.getenv("DATABASE_URL"),
+    "default": dj_database_url.parse(
+        database_url,
         conn_max_age=600,
-        ssl_require=True,
+        ssl_require=database_url.startswith("postgres"),
     )
 }
+
 
 
 
@@ -122,4 +134,3 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 LOGIN_URL = "/admin/login/"
-
