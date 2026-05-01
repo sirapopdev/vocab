@@ -9,7 +9,14 @@ django-admin startproject config .
 python manage.py startapp vocabulary
 ```
 
-run
+
 ```shell
+# Create Admin User:
+python manage.py createsuperuser
+# User: admin
+# Email: admin@admin.com
+# Password: admin1234
+
+# Run server:
 python manage.py runserver
 ```
