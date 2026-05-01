@@ -1,13 +1,17 @@
-<!doctype html>
-<html>
-<head>
-    <title>My Vocabulary</title>
-</head>
-<body>
+{% extends "base.html" %}
+
+{% block title %}My Vocabulary{% endblock %}
+
+{% block content %}
     <h1>My Vocabulary</h1>
-    <p>
-        <a href="{% url 'word-create' %}">Add word</a>
-    </p>
+
+    <form method="get">
+        <input type="search" name="q" value="{{ query }}" placeholder="Search words">
+        <button type="submit">Search</button>
+        {% if query %}
+            <a href="{% url 'word-list' %}">Clear</a>
+        {% endif %}
+    </form>
 
     {% if words %}
         <ul>
@@ -15,11 +19,12 @@
                 <li>
                     <strong>{{ word.term }}</strong>:
                     {{ word.meaning }}
+                    <a href="{% url 'word-update' word.pk %}">Edit</a>
+                    <a href="{% url 'word-delete' word.pk %}">Delete</a>
                 </li>
             {% endfor %}
         </ul>
     {% else %}
         <p>No vocabulary yet.</p>
     {% endif %}
-</body>
-</html>
+{% endblock %}

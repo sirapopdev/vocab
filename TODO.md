@@ -1,117 +1,66 @@
-# TODO - Vocabulary Django Learning Project
+# TODO - Vocabulary Django
 
-## สถานะตอนนี้
+## Done
 
-- [x] สร้าง Django project ชื่อ `config`
-- [x] สร้าง Django app ชื่อ `vocabulary`
-- [x] เพิ่ม `vocabulary` เข้า `INSTALLED_APPS`
-- [x] สร้าง model `Word`
-- [x] เชื่อม `Word` กับ user ผ่าน `ForeignKey`
-- [x] สร้าง migration ด้วย `makemigrations`
-- [x] รัน migration ไปยัง Supabase PostgreSQL ด้วย `migrate`
-- [x] เข้า Django admin ได้แล้ว
-- [x] register `Word` ใน admin แล้ว
-- [x] สร้างหน้าแรกสำหรับแสดงคำศัพท์ของ user ที่ login อยู่
+- [x] Create Django project `config`
+- [x] Create Django app `vocabulary`
+- [x] Add `vocabulary` to `INSTALLED_APPS`
+- [x] Configure templates directory
+- [x] Configure `DATABASE_URL`
+- [x] Configure `TEST_DATABASE_URL`
+- [x] Create `Word` model
+- [x] Link `Word` to Django user with `ForeignKey`
+- [x] Create initial migration
+- [x] Run migrations on PostgreSQL
+- [x] Register `Word` in Django admin
+- [x] Create word list page
+- [x] Show only words owned by the logged-in user
+- [x] Create `WordForm`
+- [x] Create add-word page at `/words/new/`
+- [x] Save new words with `word.user = request.user`
+- [x] Add "Add word" link on the list page
+- [x] Add tests for list and create views
+- [x] Add app login page
+- [x] Add app logout
+- [x] Add signup
+- [x] Add search
+- [x] Confirm earlier list/create tests pass
 
-## โครงสร้างที่ควรเข้าใจ
+## Next
 
-- `config/settings.py` ตั้งค่าโปรเจกต์ เช่น database, installed apps, template folder, login URL
-- `config/urls.py` เป็น URL หลักของโปรเจกต์
-- `vocabulary/models.py` กำหนดโครงสร้างตารางคำศัพท์
-- `vocabulary/admin.py` บอก Django admin ให้จัดการ model ได้
-- `vocabulary/views.py` เขียน logic ว่าแต่ละหน้าเว็บทำอะไร
-- `vocabulary/urls.py` กำหนด URL ของ app vocabulary
-- `templates/vocabulary/word_list.html` เป็น HTML ที่แสดงผลคำศัพท์
+### 1. Edit Word
 
-## ขั้นตอนต่อไป
+- [x] Add `word_update` view
+- [x] Use `get_object_or_404(Word, pk=pk, user=request.user)`
+- [x] Add URL `/words/<int:pk>/edit/`
+- [x] Reuse `word_form.html`
+- [x] Add Edit link in `word_list.html`
+- [x] Add test: owner can edit own word
+- [x] Add test: user cannot edit another user's word
 
-### 1. ทำหน้าเพิ่มคำศัพท์
+### 2. Delete Word
 
-- [ ] สร้างไฟล์ `vocabulary/forms.py`
-- [ ] สร้าง `WordForm` จาก model `Word`
-- [ ] เพิ่ม view `word_create` ใน `vocabulary/views.py`
-- [ ] เพิ่ม URL `/words/new/` ใน `vocabulary/urls.py`
-- [ ] สร้าง template `templates/vocabulary/word_form.html`
-- [ ] ในหน้า `word_list.html` เพิ่มลิงก์ไปหน้าเพิ่มคำศัพท์
-- [ ] เมื่อ save ต้องผูกคำศัพท์กับ user ปัจจุบันด้วย `word.user = request.user`
-- [ ] หลัง save สำเร็จ redirect กลับไปหน้า list
+- [x] Add `word_delete` view
+- [x] Add URL `/words/<int:pk>/delete/`
+- [x] Create `word_confirm_delete.html`
+- [x] Add Delete link in `word_list.html`
+- [x] Delete with POST only
+- [x] Add test: owner can delete own word
+- [x] Add test: user cannot delete another user's word
 
-เป้าหมายของขั้นนี้:
+### 3. Base Template
 
-```text
-user login -> กด Add word -> กรอกคำศัพท์ -> Save -> เห็นคำใหม่ในหน้า list
-```
+- [x] Create `templates/base.html`
+- [x] Make `word_list.html` extend `base.html`
+- [x] Make `word_form.html` extend `base.html`
+- [x] Add basic navigation
 
-โค้ดหลักที่ต้องเข้าใจในขั้นนี้:
+## Later
 
-```python
-word = form.save(commit=False)
-word.user = request.user
-word.save()
-```
-
-เหตุผลที่ต้องใช้ `commit=False`:
-
-```text
-เรายัง save ลง database ทันทีไม่ได้ เพราะ form ไม่มี field user
-เราต้องใส่ user จาก request.user ก่อน แล้วค่อย save จริง
-```
-
-### 2. ทำ template หลัก
-
-- [ ] สร้าง `templates/base.html`
-- [ ] ย้าย HTML โครงหลัก เช่น `<html>`, `<head>`, `<body>` ไปไว้ใน base
-- [ ] ให้ `word_list.html` ใช้ `{% extends "base.html" %}`
-
-### 3. ทำหน้าแก้ไขคำศัพท์
-
-- [ ] เพิ่ม view `word_update`
-- [ ] เพิ่ม URL `/words/<id>/edit/`
-- [ ] ใช้ `get_object_or_404(Word, pk=pk, user=request.user)`
-- [ ] ห้ามแก้คำศัพท์ของ user คนอื่น
-
-### 4. ทำหน้าลบคำศัพท์
-
-- [ ] เพิ่ม view `word_delete`
-- [ ] เพิ่ม URL `/words/<id>/delete/`
-- [ ] สร้างหน้า confirm ก่อนลบ
-- [ ] ห้ามลบคำศัพท์ของ user คนอื่น
-
-### 5. ทำ login/logout ของเว็บเอง
-
-- [ ] เพิ่ม URL `/accounts/login/`
-- [ ] เพิ่ม URL `/accounts/logout/`
-- [ ] เปลี่ยน `LOGIN_URL` จาก `/admin/login/` เป็นชื่อ URL login ของเว็บเอง
-- [ ] สร้าง template login
-
-### 6. ทำระบบสมัครสมาชิก
-
-- [ ] ใช้ `UserCreationForm`
-- [ ] สร้าง view `signup`
-- [ ] สร้าง URL `/accounts/signup/`
-- [ ] login อัตโนมัติหลังสมัครสำเร็จ
-
-### 7. เพิ่ม search
-
-- [ ] เพิ่มช่องค้นหาคำศัพท์ใน `word_list.html`
-- [ ] อ่านค่า `q` จาก query string
-- [ ] filter ด้วย `term__icontains=q`
-
-### 8. ปรับ admin ให้อ่านง่ายขึ้น
-
-- [ ] ใช้ `ModelAdmin`
-- [ ] เพิ่ม `list_display`
-- [ ] เพิ่ม `search_fields`
-- [ ] เพิ่ม `list_filter`
-
-### 9. ความปลอดภัยและ Git
-
-- [ ] อย่า commit `.env`
-- [ ] อย่าเก็บ password จริงไว้ใน README หรือไฟล์ที่ commit
-- [ ] ใช้ `.env.example` เป็นตัวอย่างแทน
-- [ ] ตรวจว่า `.gitignore` ignore `.env` และ `.venv/`
-- [ ] commit เมื่อแต่ละ feature เสร็จ
-
-## เป้าหมายใหญ่
-
-สร้างเว็บ vocabulary ที่ user แต่ละคนสามารถ login แล้วจัดการคำศัพท์ของตัวเองได้ โดยไม่เห็นข้อมูลของ user คนอื่น
+- [ ] Run the full current test suite
+- [ ] Improve Django admin with `ModelAdmin`
+- [ ] Set `TIME_ZONE = "Asia/Bangkok"`
+- [ ] Read `ALLOWED_HOSTS` from `.env`
+- [ ] Add `.env.example`
+- [ ] Make sure `.env` is ignored by Git
+- [ ] Avoid storing real passwords/secrets in README or committed files

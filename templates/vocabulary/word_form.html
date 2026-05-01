@@ -1,10 +1,9 @@
-<!doctype html>
-<html>
-<head>
-    <title>Add word</title>
-</head>
-<body>
-    <h1>Add word</h1>
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+    <h1>{{ title }}</h1>
 
     <form method="post">
         {% csrf_token %}
@@ -15,5 +14,4 @@
     <p>
         <a href="{% url 'word-list' %}">Back to list</a>
     </p>
-</body>
-</html>
+{% endblock %}

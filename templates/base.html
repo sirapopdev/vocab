@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head>
+    <title>{% block title %}Vocabulary{% endblock %}</title>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'word-list' %}">My Vocabulary</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'word-create' %}">Add word</a>
+            <span>{{ user.username }}</span>
+            <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'signup' %}">Sign up</a>
+        {% endif %}
+    </nav>
+
+    {% block content %}{% endblock %}
+</body>
+</html>
