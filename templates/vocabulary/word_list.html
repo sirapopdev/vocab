@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head>
+    <title>My Vocabulary</title>
+</head>
+<body>
+    <h1>My Vocabulary</h1>
+
+    {% if words %}
+        <ul>
+            {% for word in words %}
+                <li>
+                    <strong>{{ word.term }}</strong>:
+                    {{ word.meaning }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No vocabulary yet.</p>
+    {% endif %}
+</body>
+</html>
