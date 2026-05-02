@@ -57,10 +57,10 @@
 
 ## Later
 
-- [ ] Run the full current test suite
-- [ ] Improve Django admin with `ModelAdmin`
-- [ ] Set `TIME_ZONE = "Asia/Bangkok"`
-- [ ] Read `ALLOWED_HOSTS` from `.env`
-- [ ] Add `.env.example`
-- [ ] Make sure `.env` is ignored by Git
-- [ ] Avoid storing real passwords/secrets in README or committed files
+- [x] Run the full current test suite
+- [x] Improve Django admin with `ModelAdmin`
+- [x] Set `TIME_ZONE = "Asia/Bangkok"`
+- [x] Read `ALLOWED_HOSTS` from `.env`
+- [x] Add `.env.example`
+- [x] Make sure `.env` is ignored by Git
+- [x] Avoid storing real passwords/secrets in README or committed files
